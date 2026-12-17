@@ -39,9 +39,9 @@ app.use(
   }),
 );
 
-const tempDir = path.join(process.cwd(), "tmp");
+const tempDir = path.join(__dirname, "temp");
 cron.schedule("0 * * * *", () => {
-  if (!fs.existsSync(tempDir)) {
+  if (fs.existsSync(tempDir)) {
     fs.readdir(tempDir, (err, files) => {
       if (err) {
         console.log("error", err);
@@ -60,11 +60,13 @@ app.use("/api/songs", require("./routes/songs"));
 app.use("/api/albums", require("./routes/albums"));
 app.use("/api/stats", require("./routes/stats"));
 
+const frontendDist = path.join(__dirname, "../../frontend/dist");
+
 if (process.env.NODE_ENV === "production") {
-  app.use(express.static(path.join(__dirname, "../frontend/dist")));
+  app.use(express.static(frontendDist));
 
   app.get("/{*splat}", (req, res) => {
-    res.sendFile(path.resolve(__dirname, "../frontend/dist/index.html"));
+    res.sendFile(path.join(frontendDist, "index.html"));
   });
 }
 app.use((err, req, res, next) => {
