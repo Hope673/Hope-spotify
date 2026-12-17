@@ -1,0 +1,3 @@
+clerk env pull
+Ensure VITE_CLERK_PUBLISHABLE_KEY is set in your .env.local (pulled via `clerk env pull`)
+#This
